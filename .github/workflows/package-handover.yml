@@ -1,0 +1,54 @@
+name: Build Idlepay handover ZIP
+
+on:
+  push:
+    branches:
+      - feature/crypto-and-sale-package
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact handover source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Create source ZIP (exclude secrets and generated files)
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os, subprocess, zipfile
+          from pathlib import Path
+
+          archive = Path("Idlepay-Handover-Source.zip")
+          raw = subprocess.check_output(["git", "ls-files", "-z"])
+          paths = [p.decode("utf-8") for p in raw.split(b"\0") if p]
+          excluded_dirs = {".git", "node_modules", ".next", "__pycache__", ".venv", "venv", "dist", "build", "coverage"}
+          excluded_names = {".env", ".env.local", ".env.production", ".env.development"}
+          excluded_suffixes = {".pem", ".key", ".p12", ".pfx", ".sqlite", ".sqlite3", ".db"}
+          excluded_parts = {"__pycache__", "node_modules", ".next", ".venv", "venv"}
+          with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=8) as z:
+              for name in paths:
+                  p = Path(name)
+                  if any(part in excluded_parts for part in p.parts):
+                      continue
+                  if p.name in excluded_names or (p.name.startswith(".env.") and p.name not in {".env.example", ".env.sample", ".env.template"}) or p.suffix.lower() in excluded_suffixes:
+                      continue
+                  if p.suffix.lower() in {".pyc", ".pyo"}:
+                      continue
+                  if p.is_file():
+                      z.write(p, arcname=f"Idlepay/{name}")
+          print(f"Created {archive} with {len(paths)} tracked source paths considered.")
+          PY
+
+      - name: Upload handover ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: idlepay-handover-source
+          path: Idlepay-Handover-Source.zip
+          if-no-files-found: error
+          retention-days: 14

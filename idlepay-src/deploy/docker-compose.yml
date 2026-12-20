@@ -1,0 +1,99 @@
+# Idlepay: database + API + web (+ optional HTTPS proxy). Nothing here runs until you run it.
+#   cp .env.example .env   then fill it in (python ../scripts/generate_secrets.py prints the secrets)
+#   docker compose --profile tools run --rm migrate      apply database migrations (manual, on purpose)
+#   docker compose up -d --build                         start db, api and web
+#   docker compose --profile proxy up -d                 add automatic HTTPS (Caddy) for WEB_DOMAIN and API_DOMAIN
+name: idlepay
+
+x-api-env: &api-env
+  ENVIRONMENT: ${ENVIRONMENT:-production}
+  DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+  JWT_SECRET: ${JWT_SECRET}
+  REFRESH_GRACE_KEY: ${REFRESH_GRACE_KEY}
+  PAYOUT_DATA_KEY: ${PAYOUT_DATA_KEY}
+  ALLOWED_HOSTS: api,${API_DOMAIN:-localhost}
+  CORS_ORIGINS: ${WEB_ORIGIN}
+  FRONTEND_URL: ${WEB_ORIGIN}
+  TRUSTED_PROXIES: 172.28.0.0/24
+  EMAIL_PROVIDER: ${EMAIL_PROVIDER:-}
+  RESEND_API_KEY: ${RESEND_API_KEY:-}
+  RESEND_FROM: ${RESEND_FROM:-}
+  SMTP_HOST: ${SMTP_HOST:-}
+  SMTP_PORT: ${SMTP_PORT:-587}
+  SMTP_USER: ${SMTP_USER:-}
+  SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+  SMTP_FROM: ${SMTP_FROM:-}
+  PAYOUTS_ENABLED: "false"
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [internal]
+
+  api:
+    build: ../backend
+    restart: unless-stopped
+    environment: *api-env
+    depends_on:
+      db: {condition: service_healthy}
+    expose: ["8000"]
+    networks: [internal]
+
+  web:
+    build:
+      context: ../web
+      args:
+        NEXT_PUBLIC_AUTH_MODE: backend
+        NEXT_PUBLIC_EARNINGS_MODE: backend
+        NEXT_PUBLIC_WS_URL: ${NEXT_PUBLIC_WS_URL:-}
+        NEXT_PUBLIC_SUPPORT_EMAIL: ${SUPPORT_EMAIL:-}
+    restart: unless-stopped
+    environment:
+      BACKEND_URL: http://api:8000
+      TRUST_PROXY_HEADERS: "true"   # safe only because Caddy (or your own proxy) sits in front and sets X-Forwarded-For
+    depends_on: [api]
+    expose: ["3000"]
+    networks: [internal]
+
+  migrate:
+    profiles: [tools]
+    build: ../backend
+    environment: *api-env
+    depends_on:
+      db: {condition: service_healthy}
+    command: ["alembic", "upgrade", "head"]
+    networks: [internal]
+
+  caddy:
+    profiles: [proxy]
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      WEB_DOMAIN: ${WEB_DOMAIN}
+      API_DOMAIN: ${API_DOMAIN}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [web, api]
+    networks: [internal]
+
+volumes:
+  dbdata:
+  caddy_data:
+
+networks:
+  internal:
+    ipam:
+      config: [{subnet: 172.28.0.0/24}]

@@ -4,7 +4,7 @@
 
 ## 1. Seller details
 - Full legal name: Okuneye Muhammed-awwal 
-- Address: [COMPLETE]
+- Address: 5th avenue, festac town, lagos state. 
 - Email / telephone: okuneyeawwal72@gmail.com
 - Identification details (if required by counsel or buyer): [KEEP OUT OF PUBLIC REPOSITORY]
 

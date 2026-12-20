@@ -19,7 +19,7 @@ The intended commercial model depends on signing bandwidth/traffic partners and 
 - Partner usage-report API with idempotency and a ledger-based earnings summary.
 - Payout request, reservation, administrator review and rejection/reversal workflow.
 - Resend email-provider configuration in the backend.
-- Docker/deployment configuration and GitHub Actions CI workflow.
+- Docker deployment configuration and GitHub Actions CI workflow.
 - API and deployment documentation.
 
 ## What is not yet proven or included
@@ -30,7 +30,7 @@ The intended commercial model depends on signing bandwidth/traffic partners and 
 - No live crypto payment provider is approved or connected by this package.
 - Real payouts remain disabled. Crypto payment and payout release gates are described in `CRYPTO_PRODUCT_SPEC.md`.
 - No independent penetration test, legal opinion, financial audit or production-readiness certification is claimed.
-- Automated test/build results must be reviewed from the current CI run before a buyer relies on them.
+- CI checks passed for the recorded repository revision before this documentation update. Buyers should inspect the latest Actions runs and rerun checks on the exact commit they acquire.
 
 ## Technical architecture
 
@@ -39,10 +39,10 @@ The intended commercial model depends on signing bandwidth/traffic partners and 
 | Web | Next.js, React, TypeScript |
 | API | Python, FastAPI |
 | Database | PostgreSQL, SQLAlchemy, Alembic |
-| Authentication | Argon2 password hashing, JWT access tokens, rotating refresh tokens, optional/admin TOTP controls |
+| Authentication | Argon2 password hashing, JWT access tokens, rotating refresh tokens, administrator TOTP controls |
 | Email | Resend adapter; sender/domain and API account require buyer-controlled credentials |
-| Hosting currently configured | Vercel frontend and Railway API/database |
-| Deployment | Docker and GitHub Actions |
+| Deployment options | Docker Compose configuration is included. Vercel frontend / Railway API hosting may be configured separately by the buyer; no active production deployment is promised by this package. |
+| Automation | GitHub Actions CI and handover ZIP workflow |
 
 ## Commercial opportunity
 
@@ -56,11 +56,10 @@ These are opportunities, not guaranteed outcomes.
 
 ## Included handover assets
 
-- Source repository: `awwal9081-collab/idlepay-ready-for-github`
-- Current branch: `feature/crypto-and-sale-package` (work-in-progress buyer documentation)
-- Technical documentation: `docs/API.md`, `docs/DEPLOY.md`, `docs/CRYPTO_PRODUCT_SPEC.md`
-- Buyer diligence checklist: `docs/BUYER_DUE_DILIGENCE.md`
-- Draft marketplace listing: `docs/MARKETPLACE_LISTING.md`
+- Public handover repository: https://github.com/awwal9081-collab/idlepay-sale-ready
+- Branch: `main`
+- Buyer documentation: `idlepay-src/docs/SALE_PACKAGE.md`, `BUYER_DUE_DILIGENCE.md`, `DEPLOY.md`, `CRYPTO_PRODUCT_SPEC.md` and `OWNERSHIP_DECLARATION_TEMPLATE.md`.
+- CI and packaging history: https://github.com/awwal9081-collab/idlepay-sale-ready/actions
 
 A final transfer should include the source repository, domain(s) if owned and transferable, hosting project ownership, database/backup export, environment-variable rotation, provider-account transfer or replacement, IP assignment and a signed acceptance/handover record. Never transfer plaintext production secrets in a ZIP or email.
 

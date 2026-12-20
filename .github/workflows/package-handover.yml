@@ -3,7 +3,7 @@ name: Build Idlepay handover ZIP
 on:
   push:
     branches:
-      - feature/crypto-and-sale-package
+      - main
 
 permissions:
   contents: read

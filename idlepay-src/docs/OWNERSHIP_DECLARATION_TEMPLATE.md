@@ -3,9 +3,9 @@
 **IMPORTANT:** This is a declaration for the seller to complete and sign. It is not a certificate issued by a lawyer, court, registry, GitHub, or ChatGPT. Do not sign any statement that is not true. Attach supporting evidence and have a Nigerian intellectual-property lawyer review it before a sale.
 
 ## 1. Seller details
-- Full legal name: [COMPLETE]
+- Full legal name: Okuneye Muhammed-awwal 
 - Address: [COMPLETE]
-- Email / telephone: [COMPLETE]
+- Email / telephone: okuneyeawwal72@gmail.com
 - Identification details (if required by counsel or buyer): [KEEP OUT OF PUBLIC REPOSITORY]
 
 ## 2. Asset identification
@@ -16,7 +16,7 @@
 - Excluded assets: third-party services/accounts, third-party software and materials, customer/personal data, domains, trademarks, hosting accounts, credentials and other items unless expressly listed as transferable in the signed agreement.
 
 ## 3. Seller's factual declaration — complete only if true
-I, [FULL LEGAL NAME], declare that, to the best of my knowledge and subject to the evidence attached:
+I,OKUNEYE MUHAMMAD-AWWAL, declare that, to the best of my knowledge and subject to the evidence attached:
 
 1. I am authorised to offer the assets identified above for sale.
 2. I have identified every person who authored or contributed copyrightable code, designs, text, graphics or other material included in the assets.
@@ -53,7 +53,7 @@ I confirm that I have read this declaration and that the statements I have perso
 - Witness name and signature (if advised): ______________________________
 
 ## 7. Buyer acknowledgement (does not replace the sale agreement)
-- Buyer legal name: ______________________________
+- Buyer legal name: _____OKUNEYE MUHAMMED-AWWAL_________________________
 - Signature: ____________________________________
 - Date: _________________________________________
 

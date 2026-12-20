@@ -4,19 +4,19 @@
 
 ## 1. Seller details
 - Full legal name: [full legal name]
-- Address:[address]. 
-- Email / telephone:[seller]
+- Address: [address] 
+- Email / telephone: [seller]
 - Identification details (if required by counsel or buyer): [KEEP OUT OF PUBLIC REPOSITORY]
 
 ## 2. Asset identification
 - Product / project name: Idlepay
-- Repository: https://github.com/awwal9081-collab/idlepay-ready-for-github
+- Repository: https://github.com/awwal9081-collab/idlepay-sale-ready
 - Source branch / commit being transferred: [RECORD EXACT COMMIT SHA AT CLOSING]
 - Included assets: source code, backend, frontend, database migrations, tests, documentation and other items expressly listed in the signed sale agreement.
 - Excluded assets: third-party services/accounts, third-party software and materials, customer/personal data, domains, trademarks, hosting accounts, credentials and other items unless expressly listed as transferable in the signed agreement.
 
 ## 3. Seller's factual declaration — complete only if true
-I,[sellers name], declare that, to the best of my knowledge and subject to the evidence attached:
+I, [seller's full legal name], declare that, to the best of my knowledge and subject to the evidence attached:
 
 1. I am authorised to offer the assets identified above for sale.
 2. I have identified every person who authored or contributed copyrightable code, designs, text, graphics or other material included in the assets.

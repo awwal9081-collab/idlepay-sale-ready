@@ -30,6 +30,16 @@ Development-stage software asset. No verified revenue, paying customers, active 
 ## Included
 Source repository, backend/frontend code, migrations, API/deployment docs and buyer handover checklist. Domains, cloud accounts, data and third-party accounts are included only if specifically listed in the signed purchase agreement and transferable.
 
+
+## Demo and verification disclosure
+
+- The web frontend's default mode is a local/mock demo with simulated accounts and earnings; it must not be presented as evidence of real users, partner traffic or payable balances.
+- The included web README describes backend mode separately. A buyer must configure buyer-owned backend and provider credentials to exercise a connected deployment.
+- No active public production demo URL is promised in this sale package. Use the repository and a recorded walkthrough of the current code rather than implying a live production service exists.
+- The public repository's recorded CI run for commit `41689f1cf792b711003c6c93e851891e09906db0` passed backend tests/PostgreSQL migrations, frontend typecheck/production build, and deployment-configuration validation: https://github.com/awwal9081-collab/idlepay-sale-ready/actions/runs/50635638685
+- The handover ZIP workflow also passed for that commit: https://github.com/awwal9081-collab/idlepay-sale-ready/actions/runs/50635638698
+- These CI results are not a penetration test, production deployment, partner validation or certification. Re-run checks on the exact commit transferred.
+
 ## Seller notes
 Add only verified figures here before publishing:
 - Monthly revenue: **Not supplied / not verified**

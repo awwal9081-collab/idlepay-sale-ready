@@ -1,7 +1,6 @@
 # Idlepay web app (Next.js 15.5.31, React 19.3.1, TypeScript, Tailwind)
 
-Status: written but **not installed, built, type-checked or run** (the build sandbox had no network). Run
-`npm install && npm run typecheck && npm run build` first and fix anything they report.
+Status: the frontend has passed the repository's GitHub Actions typecheck and production-build job on the recorded CI commit. That verifies the automated build, not a manual browser walkthrough or production deployment. Run the app locally and inspect the routes before presenting screenshots to a buyer.
 
 ## Run it
 1. `npm install`, then run `npm audit` and confirm each pinned version exists.
